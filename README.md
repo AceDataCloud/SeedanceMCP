@@ -281,8 +281,9 @@ Claude: I'll generate a video with synchronized audio.
 | Model                                 | Description       | Features                   |
 | ------------------------------------- | ----------------- | -------------------------- |
 | `doubao-seedance-2-5-260628`          | 2.5               | Up to 30s and 1080p, edit/extend, multimodal reference |
-| `doubao-seedance-2-0-fast-260128`     | 2.0 Fast          | Latest generation fast     |
-| `doubao-seedance-2-0-mini-260615`     | 2.0 Mini          | Latest generation, lightweight, cheapest 2.0 |
+| `doubao-seedance-2-0-260128`          | 2.0 Standard (default) | 4–15s; 480p/720p/1080p/4k; image, video and audio references |
+| `doubao-seedance-2-0-fast-260128`     | 2.0 Fast          | 4–15s; 480p/720p; faster previews with image, video and audio references |
+| `doubao-seedance-2-0-mini-260615`     | 2.0 Mini          | 4–15s; 480p/720p; budget previews with image, video and audio references |
 | `doubao-seedance-1-5-pro-251215`      | 1.5 Pro           | Audio generation, T2V, I2V |
 | `doubao-seedance-1-0-pro-250528`      | 1.0 Pro           | High quality T2V, I2V      |
 | `doubao-seedance-1-0-pro-fast-251015` | 1.0 Pro Fast      | Faster generation          |
