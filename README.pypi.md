@@ -32,7 +32,7 @@ Find the Ace-provided [Seedance source listing](https://glama.ai/mcp/servers/Ace
 
 ## Seedance in goose
 
-Use the independent **Seedance** native goose plugin: [install and API Token guide](goose/README.md) · [简体中文](goose/README_zh_Hans.md). It reuses this MCP server and does not imply goose Marketplace or default-provider inclusion.
+Use the independent **Seedance** native goose plugin: [install and API Token guide](https://github.com/AceDataCloud/MCPs/blob/main/seedance/goose/README.md) · [简体中文](https://github.com/AceDataCloud/MCPs/blob/main/seedance/goose/README_zh_Hans.md). It reuses this MCP server and does not imply goose Marketplace or default-provider inclusion.
 
 ## Find the Seedance integration in the official MCP Registry
 
@@ -452,7 +452,7 @@ Contributions are welcome! Please:
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE](https://github.com/AceDataCloud/MCPs/blob/main/seedance/LICENSE) for details.
 
 ## Links
 
