@@ -1,6 +1,6 @@
 {
   "name": "mcp-seedance",
-  "displayName": "Seedance",
+  "displayName": "Seedance MCP",
   "description": "Seedance video generation by Ace Data Cloud — text, image and existing task results in VS Code Chat.",
   "version": "0.3.0",
   "publisher": "acedatacloud",
@@ -43,18 +43,18 @@
     "mcpServerDefinitionProviders": [
       {
         "id": "acedatacloud.seedance",
-        "label": "Seedance"
+        "label": "Seedance MCP"
       }
     ],
     "commands": [
       {
         "command": "acedatacloud.seedance.setApiToken",
-        "title": "Seedance: Set Ace Data Cloud API Key",
+        "title": "Seedance MCP: Set Ace Data Cloud API Key",
         "category": "MCP"
       },
       {
         "command": "acedatacloud.seedance.clearApiToken",
-        "title": "Seedance: Clear Ace Data Cloud API Key",
+        "title": "Seedance MCP: Clear Ace Data Cloud API Key",
         "category": "MCP"
       }
     ]
