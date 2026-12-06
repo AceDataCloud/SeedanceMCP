@@ -1,6 +1,8 @@
 """Guards against re-introducing params the API no longer accepts."""
 
 import inspect
+import json
+from pathlib import Path
 from typing import get_args
 
 import pytest
@@ -22,6 +24,19 @@ def test_service_tier_is_not_exposed():
 def test_service_tier_is_not_sent():
     source = inspect.getsource(video_tools)
     assert '"service_tier"' not in source
+
+
+def test_audio_schema_preserves_model_default_and_matches_lobehub():
+    from core.server import mcp
+
+    manifest = json.loads((Path(__file__).parents[1] / "lobehub/lhm.plugin.json").read_text())
+    for name in ("seedance_generate_video", "seedance_generate_video_from_image"):
+        schema = mcp._tool_manager._tools[name].parameters["properties"]["generate_audio"]
+        assert schema["default"] is None
+        assert schema["anyOf"] == [{"type": "boolean"}, {"type": "null"}]
+        assert "1.5 Pro defaults to audio on" in schema["description"]
+        listing = next(tool for tool in manifest["tools"] if tool["name"] == name)
+        assert listing["inputSchema"]["properties"]["generate_audio"] == schema
 
 
 def test_web_search_tool_matches_api_contract():

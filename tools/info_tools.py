@@ -43,7 +43,10 @@ Notes:
 - Current pricing: https://platform.acedata.cloud/services/seedance?tab=pricing
 - Prices are billed in Credits and depend on the model, resolution, duration, audio and reference media.
 - USD conversion depends on the current credit package; this tool does not quote a fixed USD rate.
-- Audio generation (generate_audio) is supported by the 1.5 Pro and 2.x models
+- These MCP tools default to 720p unless resolution is set explicitly or inline. The REST API's omitted resolution defaults to 1080p for 1.0 Pro/Pro Fast and 720p for 1.0 Lite/1.5 Pro.
+- Audio generation (generate_audio) is supported by 1.5 Pro and 2.x. Omitting it uses the model default; 1.5 Pro defaults to audio on. Explicit false selects the silent tier.
+- 1.0 requests with frames are billed for frames / 24 seconds.
+- Only video references select the 2.x video-reference price tier; image and audio references use the ordinary tier.
 - Seedance 2.0 adds multimodal reference inputs; Seedance 2.5 adds pure-audio reference, larger limits, edit, and extend
 - Resolution affects cost: 480p < 720p < 1080p < 4k ('4k' is doubao-seedance-2-0-260128 only; 2.5 maxes at 1080p; 2-0-fast / 2-0-mini max at 720p)
 """

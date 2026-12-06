@@ -318,6 +318,28 @@ async def test_named_controls_still_override_inline_values_and_explicit_false():
     }
 
 
+@pytest.mark.parametrize("image_mode", [False, True])
+@pytest.mark.parametrize("generate_audio", [None, False, True])
+async def test_audio_omission_and_explicit_values_reach_api(image_mode, generate_audio):
+    from core.server import mcp
+
+    name = "seedance_generate_video_from_image" if image_mode else "seedance_generate_video"
+    args = {"prompt": "A bird", "model": "doubao-seedance-1-5-pro-251215"}
+    if image_mode:
+        args["first_frame_url"] = "https://example.com/image.jpg"
+    if generate_audio is not None:
+        args["generate_audio"] = generate_audio
+    with patch(
+        "tools.video_tools.client.generate_video", new=AsyncMock(return_value={"task_id": "t"})
+    ) as call:
+        await mcp.call_tool(name, args)
+    call.assert_awaited_once()
+    if generate_audio is None:
+        assert "generate_audio" not in call.await_args.kwargs
+    else:
+        assert call.await_args.kwargs["generate_audio"] is generate_audio
+
+
 async def test_inline_frames_do_not_gain_default_duration():
     with patch(
         "tools.video_tools.client.generate_video", new=AsyncMock(return_value={"task_id": "t"})

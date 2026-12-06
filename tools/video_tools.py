@@ -131,22 +131,22 @@ async def seedance_generate_video(
             description=(
                 "Frame count for the generated video (1.0 series only). "
                 "Must satisfy 25+4n (e.g. 29, 33, 37, ..., 289). "
-                "Mutually exclusive with 'duration'."
+                "Billing duration is frames / 24 seconds. Mutually exclusive with 'duration'."
             ),
             ge=29,
             le=289,
         ),
     ] = None,
     generate_audio: Annotated[
-        bool,
+        bool | None,
         Field(
             description=(
-                "If true, generate audio along with the video. "
-                "Supported by 'doubao-seedance-1-5-pro-251215' and the Seedance 2.x series. "
-                "Pricing depends on the model and output settings. Default is false."
+                "Generate synchronized audio (1.5 Pro and 2.x). "
+                "Omit to use the model default; 1.5 Pro defaults to audio on. "
+                "Explicit false selects silent output. Pricing depends on the model and settings."
             )
         ),
-    ] = False,
+    ] = None,
     seed: Annotated[
         int | None,
         Field(
@@ -257,8 +257,8 @@ async def seedance_generate_video(
         )
     )
 
-    if generate_audio:
-        payload["generate_audio"] = True
+    if generate_audio is not None:
+        payload["generate_audio"] = generate_audio
 
     if output_format:
         payload["output_format"] = output_format
@@ -386,21 +386,22 @@ async def seedance_generate_video_from_image(
             description=(
                 "Frame count for the generated video (1.0 series only). "
                 "Must satisfy 25+4n (e.g. 29, 33, 37, ..., 289). "
-                "Mutually exclusive with 'duration'."
+                "Billing duration is frames / 24 seconds. Mutually exclusive with 'duration'."
             ),
             ge=29,
             le=289,
         ),
     ] = None,
     generate_audio: Annotated[
-        bool,
+        bool | None,
         Field(
             description=(
-                "If true, generate audio. Supported by 'doubao-seedance-1-5-pro-251215' "
-                "and the Seedance 2.x series. Default is false."
+                "Generate synchronized audio (1.5 Pro and 2.x). "
+                "Omit to use the model default; 1.5 Pro defaults to audio on. "
+                "Explicit false selects silent output."
             )
         ),
-    ] = False,
+    ] = None,
     seed: Annotated[
         int | None,
         Field(
@@ -567,8 +568,8 @@ async def seedance_generate_video_from_image(
         )
     )
 
-    if generate_audio:
-        payload["generate_audio"] = True
+    if generate_audio is not None:
+        payload["generate_audio"] = generate_audio
 
     if omni_reference_task_type:
         payload["omni_reference_task_type"] = omni_reference_task_type

@@ -312,14 +312,14 @@
               }
             ],
             "default": null,
-            "description": "Frame count for the generated video (1.0 series only). Must satisfy 25+4n (e.g. 29, 33, 37, ..., 289). Mutually exclusive with 'duration'.",
+            "description": "Frame count for the generated video (1.0 series only). Must satisfy 25+4n (e.g. 29, 33, 37, ..., 289). Billing duration is frames / 24 seconds. Mutually exclusive with 'duration'.",
             "title": "Frames"
           },
           "generate_audio": {
-            "default": false,
-            "description": "If true, generate audio along with the video. Supported by 'doubao-seedance-1-5-pro-251215' and the 'doubao-seedance-2-0' series; other models ignore it. Approximately doubles the cost. Default is false.",
-            "title": "Generate Audio",
-            "type": "boolean"
+            "anyOf": [{"type": "boolean"}, {"type": "null"}],
+            "default": null,
+            "description": "Generate synchronized audio (1.5 Pro and 2.x). Omit to use the model default; 1.5 Pro defaults to audio on. Explicit false selects silent output. Pricing depends on the model and settings.",
+            "title": "Generate Audio"
           },
           "seed": {
             "default": -1,
@@ -630,14 +630,14 @@
               }
             ],
             "default": null,
-            "description": "Frame count for the generated video (1.0 series only). Must satisfy 25+4n (e.g. 29, 33, 37, ..., 289). Mutually exclusive with 'duration'.",
+            "description": "Frame count for the generated video (1.0 series only). Must satisfy 25+4n (e.g. 29, 33, 37, ..., 289). Billing duration is frames / 24 seconds. Mutually exclusive with 'duration'.",
             "title": "Frames"
           },
           "generate_audio": {
-            "default": false,
-            "description": "If true, generate audio. Supported by 'doubao-seedance-1-5-pro-251215' and the Seedance 2.x series. Default is false.",
-            "title": "Generate Audio",
-            "type": "boolean"
+            "anyOf": [{"type": "boolean"}, {"type": "null"}],
+            "default": null,
+            "description": "Generate synchronized audio (1.5 Pro and 2.x). Omit to use the model default; 1.5 Pro defaults to audio on. Explicit false selects silent output.",
+            "title": "Generate Audio"
           },
           "seed": {
             "default": -1,

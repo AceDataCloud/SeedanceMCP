@@ -291,6 +291,14 @@ Claude: I'll generate a video with synchronized audio.
 | `doubao-seedance-1-0-lite-t2v-250428` | 1.0 Lite T2V      | Lightweight text-to-video  |
 | `doubao-seedance-1-0-lite-i2v-250428` | 1.0 Lite I2V      | Lightweight image-to-video |
 
+### Defaults and billing
+
+These MCP tools keep their **720p** resolution default unless you set it explicitly or inline. In the REST API, omitted resolution uses **1080p** for 1.0 Pro/Pro Fast and **720p** for 1.0 Lite/1.5 Pro. Set resolution explicitly when budgeting a request.
+
+`generate_audio` is optional: omission uses the model default. **1.5 Pro defaults to audio on**; pass `generate_audio=false` for silent output and its corresponding price tier. For 1.0 requests using `frames`, billed duration is `frames / 24` seconds. In 2.x, only video references select the video-reference price tier; image and audio references use the ordinary tier.
+
+Check [current Seedance pricing](https://platform.acedata.cloud/services/seedance?tab=pricing&utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) and the [video API guide](https://platform.acedata.cloud/documents/seedance-videos?lang=en&utm_source=pypi&utm_medium=referral&utm_campaign=evergreen) before generation. Keep the returned task ID and query that same task to a terminal result; submission is not completion.
+
 ## Available Aspect Ratios
 
 | Aspect Ratio | Description          | Use Case                   |
