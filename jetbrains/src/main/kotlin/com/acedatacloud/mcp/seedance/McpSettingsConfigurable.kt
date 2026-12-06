@@ -114,10 +114,11 @@ class McpSettingsConfigurable : Configurable {
 
     override fun isModified(): Boolean {
         val settings = McpSettings.getInstance()
-        return apiToken != settings.state.apiToken
+        return myPanel?.isModified() == true || apiToken != settings.state.apiToken
     }
 
     override fun apply() {
+        myPanel?.apply()
         val settings = McpSettings.getInstance()
         settings.state.apiToken = apiToken
     }
