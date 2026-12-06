@@ -1,0 +1,18 @@
+{
+  "name": "ace-seedance",
+  "displayName": "Seedance",
+  "version": "2026.1207.0",
+  "description": "Generate or edit video with Seedance using a text prompt or supported reference media.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "email": "support@acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/762c5fd0-a81e-4c59-b9fe-16bcffad7d4a?utm_source=claude&utm_medium=referral&utm_campaign=evergreen",
+  "repository": "https://github.com/AceDataCloud/SeedanceMCP",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://platform.acedata.cloud/documents/seedance-mcp?utm_source=claude&utm_medium=referral&utm_campaign=evergreen",
+  "privacyPolicyUrl": "https://platform.acedata.cloud/privacy",
+  "termsOfServiceUrl": "https://platform.acedata.cloud/terms",
+  "supportUrl": "https://github.com/AceDataCloud/SeedanceMCP/issues"
+}

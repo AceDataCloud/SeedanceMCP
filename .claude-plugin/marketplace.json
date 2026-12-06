@@ -1,0 +1,16 @@
+{
+  "name": "acedatacloud-seedance",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "metadata": {
+    "description": "Seedance for Claude through Ace Data Cloud."
+  },
+  "plugins": [
+    {
+      "name": "ace-seedance",
+      "source": "./claude",
+      "description": "Generate or edit video with Seedance using a text prompt or supported reference media."
+    }
+  ]
+}
