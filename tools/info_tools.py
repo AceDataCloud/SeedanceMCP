@@ -1,9 +1,10 @@
 """Informational tools for Seedance API."""
 
 from core.server import mcp
+from core.tool_annotations import READ
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def seedance_list_models() -> str:
     """List all available Seedance models with their capabilities.
 
@@ -48,7 +49,7 @@ Notes:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def seedance_list_resolutions() -> str:
     """List all available resolutions and aspect ratios for Seedance.
 
@@ -85,7 +86,7 @@ Recommended:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def seedance_list_actions() -> str:
     """List all available Seedance API actions and corresponding tools.
 

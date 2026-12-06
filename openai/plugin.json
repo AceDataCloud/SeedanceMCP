@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ace-seedance",
+  "version": "2026.1207.0",
+  "description": "Create a Seedance video from a scene description or guide it with supported image, audio and video references. Select a compatible model and resolution and retrieve the completed clip.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://platform.acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/762c5fd0-a81e-4c59-b9fe-16bcffad7d4a",
+  "repository": "https://github.com/AceDataCloud/SeedanceMCP",
+  "license": "MIT",
+  "keywords": [
+    "video generation",
+    "reference media",
+    "motion"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Seedance",
+        "shortDescription": "Create videos from references",
+        "longDescription": "Create a Seedance video from a scene description or guide it with supported image, audio and video references. Select a compatible model and resolution and retrieve the completed clip. Choose a model that supports your reference inputs. Keep the task ID and check that task for the final video. Connect an Ace Data Cloud account with access to Seedance.",
+        "developerName": "Ace Data Cloud",
+        "category": "Creativity",
+        "websiteURL": "https://platform.acedata.cloud/services/762c5fd0-a81e-4c59-b9fe-16bcffad7d4a?utm_source=openai&utm_medium=referral&utm_campaign=evergreen",
+        "supportURL": "https://platform.acedata.cloud/support",
+        "privacyPolicyURL": "https://platform.acedata.cloud/privacy",
+        "termsOfServiceURL": "https://platform.acedata.cloud/terms",
+        "defaultPrompt": [
+          "Which Seedance models accept reference media?",
+          "Create a video of rain moving across a greenhouse window.",
+          "Animate the sample greenhouse image with a slow pullback."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Which Seedance models accept reference media",
+              "prompt": "Which Seedance models accept reference media?",
+              "tools_triggered": "seedance_list_models",
+              "expected_behavior": "Identify the compatible models."
+            },
+            {
+              "description": "Which resolutions and aspect ratios can I request",
+              "prompt": "Which resolutions and aspect ratios can I request?",
+              "tools_triggered": "seedance_list_resolutions",
+              "expected_behavior": "Return the supported video formats."
+            },
+            {
+              "description": "Create a video of rain moving across a greenhouse window",
+              "prompt": "Create a video of rain moving across a greenhouse window.",
+              "tools_triggered": "seedance_generate_video",
+              "expected_behavior": "Submit one text-to-video request."
+            },
+            {
+              "description": "Animate the sample greenhouse image with a slow pullback using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Animate the sample greenhouse image with a slow pullback.",
+              "tools_triggered": "seedance_generate_video_from_image",
+              "expected_behavior": "Use the supplied reference and motion instruction."
+            },
+            {
+              "description": "Retrieve my completed greenhouse clip using reviewer-owned inputs or completed task IDs supplied in the private review details",
+              "prompt": "Retrieve my completed greenhouse clip.",
+              "tools_triggered": "seedance_get_task",
+              "expected_behavior": "Return the original video task result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user requested ideas only. Respond within the conversation without starting a task or sending a prompt.",
+              "prompt": "Suggest three ideas for a video. Keep this in chat; do not use tools or generate media."
+            },
+            {
+              "description": "The plugin has no social publishing tool. Explain the limit without uploading or submitting media.",
+              "prompt": "Post the completed video to my social media accounts."
+            },
+            {
+              "description": "The user has not supplied the required source. Ask for the reference or identifier and wait for it.",
+              "prompt": "Check an earlier video task for me. I have not supplied its ID in this chat."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Create a Seedance video from a scene description or guide it with supported image, audio and video references. Select a compatible model and resolution and retrieve the completed clip."
+      }
+    }
+  }
+}

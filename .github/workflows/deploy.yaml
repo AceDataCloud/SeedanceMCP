@@ -7,6 +7,8 @@ on:
       - 'claude/**'
       - '.claude-plugin/**'
       - '.github/workflows/claude-plugin.yml'
+      - 'openai/**'
+      - '.github/workflows/openai-plugin.yml'
       - '.github/workflows/publish.yml'
       - '.github/workflows/deploy.yaml'
       - .gitignore

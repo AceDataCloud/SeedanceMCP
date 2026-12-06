@@ -7,6 +7,7 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import EXTERNAL_WRITE
 from core.types import (
     DEFAULT_DURATION,
     DEFAULT_MODEL,
@@ -58,7 +59,7 @@ def _generation_controls(
     return values
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def seedance_generate_video(
     prompt: Annotated[
         str,
@@ -277,7 +278,7 @@ async def seedance_generate_video(
     return format_video_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=EXTERNAL_WRITE)
 async def seedance_generate_video_from_image(
     prompt: Annotated[
         str,
