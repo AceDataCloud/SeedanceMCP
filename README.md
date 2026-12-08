@@ -15,6 +15,12 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for AI 
 Generate AI videos directly from Claude, VS Code, or any MCP-compatible client.
 
 
+## Use Seedance in Gemini CLI
+
+Install the extension with `gemini extensions install https://github.com/AceDataCloud/SeedanceMCP`. On the Gateway's [Applications page](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen), sign in, open **General application** and copy an API key with Seedance access. Paste the key at the extension's credential prompt. To change it later, run `gemini extensions config seedance-by-ace-data-cloud "Ace Data Cloud Seedance API Token"`.
+
+Run `gemini mcp list` to check the hosted connection. Inside Gemini CLI, run `/seedance-check` for a read-only reference check. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
+
 ## Use in Kiro
 
 [![Add Seedance to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=acedatacloud-seedance&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22mcp-seedance%3D%3D2026.11.24.0%22%2C%22mcp-seedance%22%5D%2C%22env%22%3A%7B%22ACEDATACLOUD_API_TOKEN%22%3A%22%24%7BACEDATACLOUD_API_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
