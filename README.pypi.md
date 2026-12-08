@@ -18,9 +18,11 @@ Generate AI videos directly from Claude, VS Code, or any MCP-compatible client.
 
 ## Use Seedance in Gemini CLI
 
-Install the extension with `gemini extensions install https://github.com/AceDataCloud/SeedanceMCP`. In an interactive Gemini CLI session, run `/mcp auth seedance-by-ace-data-cloud`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
+Install the extension with `gemini extensions install https://github.com/AceDataCloud/SeedanceMCP`. In an interactive Gemini CLI session, run `/mcp auth seedance`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
 
 Inside Gemini CLI, run `/seedance-check` for a read-only reference check. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
+
+To upgrade an existing installation, run `gemini extensions list`, find the installed name for this repository, then run `gemini extensions update <installed-name>` and start a new session.After upgrading, authorize the renamed connection with `/mcp auth seedance`.
 
 ## Use in Kiro
 

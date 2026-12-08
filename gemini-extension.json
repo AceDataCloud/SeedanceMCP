@@ -1,10 +1,10 @@
 {
-  "name": "seedance-by-ace-data-cloud",
-  "version": "2026.12.8.3",
-  "description": "Seedance text-to-video and image or multimodal-reference video generation via Ace Data Cloud, with native Token setup and same-task results. Independent integration, not an official service product.",
+  "name": "seedance",
+  "version": "2026.12.8.4",
+  "description": "Generate Seedance videos and retrieve results with the original task ID.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
-    "seedance-by-ace-data-cloud": {
+    "seedance": {
       "httpUrl": "https://seedance.mcp.acedata.cloud/mcp",
       "includeTools": [
         "seedance_list_models",
