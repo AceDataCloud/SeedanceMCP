@@ -1,14 +1,11 @@
 {
   "name": "seedance-by-ace-data-cloud",
-  "version": "2026.12.8",
+  "version": "2026.12.8.3",
   "description": "Seedance text-to-video and image or multimodal-reference video generation via Ace Data Cloud, with native Token setup and same-task results. Independent integration, not an official service product.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "seedance-by-ace-data-cloud": {
       "httpUrl": "https://seedance.mcp.acedata.cloud/mcp",
-      "headers": {
-        "Authorization": "Bearer ${ACEDATACLOUD_SEEDANCE_TOKEN}"
-      },
       "includeTools": [
         "seedance_list_models",
         "seedance_list_resolutions",
@@ -19,13 +16,5 @@
         "seedance_get_tasks_batch"
       ]
     }
-  },
-  "settings": [
-    {
-      "name": "Ace Data Cloud Seedance API Token",
-      "description": "Sign in or register at https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen&utm_content=seedancegemini_install_token . Open General application, copy or create a service Key with Seedance access. Paste the raw token without Bearer. Check permissions, balance and price before generation.",
-      "envVar": "ACEDATACLOUD_SEEDANCE_TOKEN",
-      "sensitive": true
-    }
-  ]
+  }
 }

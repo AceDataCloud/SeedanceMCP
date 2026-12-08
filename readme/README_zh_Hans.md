@@ -8,7 +8,7 @@
 
 ## 在 Gemini CLI 中使用 Seedance
 
-运行 `gemini extensions install https://github.com/AceDataCloud/SeedanceMCP`。登录 [Ace 应用控制台](https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen)，在通用应用中复制有 Seedance 权限的 API Key，填入扩展的敏感凭据提示，然后运行 `gemini mcp list` 检查连接。 生成后保存任务 ID，查询原任务获取成品。
+运行 `gemini extensions install https://github.com/AceDataCloud/SeedanceMCP`。在 Gemini CLI 会话中运行 `/mcp auth seedance-by-ace-data-cloud`，在浏览器登录 Ace Data Cloud 并授权。返回同一会话，运行 `/mcp list` 确认已连接。 生成后保存任务 ID，查询原任务获取成品。
 
 ## 1. 从官方目录找到单服务入口
 
