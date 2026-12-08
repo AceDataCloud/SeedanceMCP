@@ -1,5 +1,7 @@
 # Seedance：中文安装与首用指南
 
+在 FastGPT 中使用 Seedance？[查看插件安装、密钥配置和工作流图文教程](https://github.com/AceDataCloud/MCPs/blob/main/seedance/fastgpt/README_zh_CN.md)。
+
 [English](https://github.com/AceDataCloud/SeedanceMCP/blob/main/README.md)
 
 本集成由 **Ace Data Cloud** 提供，可在支持 MCP 的客户端中使用 Seedance 的文生视频、图生视频和任务结果。它不是模型厂商官方出品或背书的应用。
