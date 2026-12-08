@@ -1,0 +1,18 @@
+name: Release Seedance for GitHub Copilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'github-copilot/**'
+      - '.github/plugin/marketplace.json'
+      - '.github/workflows/github-copilot-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'AceDataCloud/SeedanceMCP' && github.ref == 'refs/heads/main'
+    uses: AceDataCloud/MCPs/.github/workflows/release-copilot-service.yml@5af4b8ed72937f8d2f0c1d36055be997176535cf

@@ -1,0 +1,27 @@
+{
+  "name": "acedatacloud-seedance-copilot",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "plugins": [
+    {
+      "name": "seedance",
+      "version": "2026.1208.0",
+      "description": "Create Seedance video from text or a source image and retrieve the resulting video task.",
+      "author": {
+        "name": "Ace Data Cloud",
+        "url": "https://github.com/AceDataCloud",
+        "email": "dev@acedata.cloud"
+      },
+      "homepage": "https://github.com/AceDataCloud/SeedanceMCP/tree/main/github-copilot",
+      "repository": "https://github.com/AceDataCloud/SeedanceMCP",
+      "license": "MIT",
+      "keywords": [
+        "seedance",
+        "videos",
+        "copilot"
+      ],
+      "source": "./github-copilot"
+    }
+  ]
+}

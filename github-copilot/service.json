@@ -1,0 +1,12 @@
+{
+  "id": "seedance",
+  "package": "mcp-seedance",
+  "version": "2026.12.6.5",
+  "tools": [
+    "seedance_list_models",
+    "seedance_list_resolutions",
+    "seedance_generate_video",
+    "seedance_generate_video_from_image",
+    "seedance_get_task"
+  ]
+}
