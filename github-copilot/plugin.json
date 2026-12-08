@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "seedance",
-  "version": "2026.1208.0",
-  "description": "Create Seedance video from text or a source image and retrieve the resulting video task.",
+  "version": "2026.1209.0",
+  "description": "Check audio and video start/end timestamps in local media fixtures. Create Seedance video from text or a source image when requested.",
   "author": {
     "name": "Ace Data Cloud",
     "url": "https://github.com/AceDataCloud",
@@ -13,7 +13,10 @@
   "license": "MIT",
   "keywords": [
     "seedance",
-    "videos",
+    "video",
+    "audio",
+    "timestamps",
+    "testing",
     "copilot"
   ],
   "extensions": {

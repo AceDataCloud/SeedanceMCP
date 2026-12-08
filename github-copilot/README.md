@@ -4,6 +4,10 @@
 
 Create Seedance video from text or a source image and retrieve the resulting video task. [简体中文](README.zh-CN.md)
 
+## Audio/video fixture timing
+
+Check audio and video start/end timestamps in local media fixtures. [Run the two local examples](skills/seedance-video/SKILL.md). Python and FFmpeg are sufficient for the fixture workflow.
+
 ## Install
 
 ```sh

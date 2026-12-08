@@ -4,6 +4,10 @@
 
 使用 Seedance 从文字或图片生成视频，查询支持的分辨率及任务结果。 [English](README.md)
 
+## 本地测试
+
+本地核对音视频流起止时间。合成样例可复现音轨提前 500 毫秒结束的回归。 [脚本及样例](skills/seedance-video/SKILL.md)只需 Python 和 FFmpeg。
+
 ```sh
 copilot plugin marketplace add AceDataCloud/MCPs
 copilot plugin install seedance@acedatacloud
