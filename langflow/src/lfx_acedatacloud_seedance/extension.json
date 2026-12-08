@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.langflow.org/extension/v1.json",
+  "id": "lfx-acedatacloud-seedance",
+  "version": "0.1.12",
+  "name": "Seedance by Ace Data Cloud",
+  "description": "Seedance video generation and original-task retrieval for Langflow",
+  "lfx": {
+    "compat": [
+      "1"
+    ]
+  },
+  "bundles": [
+    {
+      "name": "ace_seedance",
+      "path": "components/acedatacloud",
+      "display_name": "Seedance by Ace Data Cloud",
+      "icon": "Clapperboard"
+    }
+  ],
+  "capabilities": {
+    "requiresCredentials": true
+  }
+}
