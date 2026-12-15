@@ -59,7 +59,7 @@ def _generation_controls(
     return values
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Generate a video"}))
 async def seedance_generate_video(
     prompt: Annotated[
         str,
@@ -278,7 +278,7 @@ async def seedance_generate_video(
     return format_video_result(result)
 
 
-@mcp.tool(annotations=EXTERNAL_WRITE)
+@mcp.tool(annotations=EXTERNAL_WRITE.model_copy(update={"title": "Generate a video from an image"}))
 async def seedance_generate_video_from_image(
     prompt: Annotated[
         str,

@@ -4,7 +4,7 @@ from core.server import mcp
 from core.tool_annotations import READ
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Seedance models"}))
 async def seedance_list_models() -> str:
     """List all available Seedance models with their capabilities.
 
@@ -52,7 +52,7 @@ Notes:
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Seedance video resolutions"}))
 async def seedance_list_resolutions() -> str:
     """List all available resolutions and aspect ratios for Seedance.
 
@@ -89,7 +89,7 @@ Recommended:
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Seedance actions"}))
 async def seedance_list_actions() -> str:
     """List all available Seedance API actions and corresponding tools.
 
